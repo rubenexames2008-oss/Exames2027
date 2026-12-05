@@ -3546,6 +3546,17 @@
         --sp-d: cubic-bezier(0.25, 1.08, 0.4, 1);
         --sp-s: cubic-bezier(0.25, 1.08, 0.4, 1);
       }
+    
+      /* ===== Menu alinhado com o logo (PC) ===== */
+      @media (min-width: 820px) {
+        header { align-items: center; }
+        .lg, nav { height: 52px; box-sizing: border-box; align-items: center; margin-top: 0; margin-bottom: 0; }
+        .lg { padding: 0 18px 0 9px; }
+        nav { padding: 0 6px; }
+        nav button { height: 40px; min-height: 0; padding: 0 20px; }
+        nav { left: auto; right: auto; top: auto; bottom: auto; }
+        .nv { height: 40px !important; top: 6px !important; }
+      }
     </style>
   </head>
   <body>
