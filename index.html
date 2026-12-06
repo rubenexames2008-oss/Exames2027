@@ -31,6 +31,7 @@
     <meta name="apple-mobile-web-app-title" content="Estudo 2027" />
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" rel="stylesheet" />
     <script>
+      function th(){return localStorage.th||(/Android/i.test(navigator.userAgent)?'m3':'lg')}
       function m3gen(){
         const h=+(localStorage.m3h||285),L=t=>Math.cbrt(t>8?((t+16)/116)**3:t/903.3),
         f=(c,x,t)=>`oklch(${(L(t)*100).toFixed(1)}% ${c} ${x})`,
@@ -41,7 +42,7 @@
         if(!e){e=document.createElement('style');e.id='m3s';document.head.append(e)}
         e.textContent=`html.m3{color-scheme:light;${lt}}@media(prefers-color-scheme:dark){html.m3{color-scheme:dark;${dk}}html.m3 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23cac4d0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}html.m3 #q{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23cac4d0' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E")}}`;
       }
-      if(localStorage.th=='m3'){document.documentElement.classList.add('m3');m3gen()}
+      if(th()=='m3'){document.documentElement.classList.add('m3');m3gen()}
     </script>
     <style>
       :root {
@@ -3524,8 +3525,8 @@
       /* ===== Indicador do menu: bounce suave ===== */
       .nv.rd {
         transition:
-          transform 0.5s cubic-bezier(0.25, 1.08, 0.4, 1),
-          width 0.5s cubic-bezier(0.25, 1.08, 0.4, 1),
+          transform 0.5s cubic-bezier(0.25, 1, 0.4, 1),
+          width 0.5s cubic-bezier(0.25, 1, 0.4, 1),
           height 0.4s var(--fx),
           top 0.4s var(--fx);
       }
@@ -3669,17 +3670,17 @@
       html.m3 #ph .chips{display:flex;width:auto}
       html.m3 .tg{border-radius:8px;font-size:12px;font-weight:500;padding:2px 10px;letter-spacing:.3px}
       /* botões: filled / tonal / outlined / text */
-      html.m3 :is(.app,#m) button{position:relative;overflow:hidden;min-height:40px;padding:0 20px;border:0;border-radius:999px;background:var(--p2);color:var(--pt);box-shadow:none;font-size:14px;font-weight:500;letter-spacing:.1px;backdrop-filter:none;transition:border-radius .35s var(--sp),background-color .2s,box-shadow .2s,transform .3s var(--sp)}
-      html.m3 :is(.app,#m) button.p{min-height:48px;padding:0 24px;background:var(--a);color:var(--kt)}
+      html.m3 :where(.app,#m) button{position:relative;overflow:hidden;min-height:40px;padding:0 20px;border:0;border-radius:999px;background:var(--p2);color:var(--pt);box-shadow:none;font-size:14px;font-weight:500;letter-spacing:.1px;backdrop-filter:none;transition:border-radius .35s var(--sp),background-color .2s,box-shadow .2s,transform .3s var(--sp)}
+      html.m3 :where(.app,#m) button.p{min-height:48px;padding:0 24px;background:var(--a);color:var(--kt)}
       html.m3 .cmd button.p{min-height:56px;padding:0 28px;font-size:16px}
-      html.m3 :is(.app,#m) button.g{background:transparent;color:var(--a);border:1px solid var(--ol)}
-      html.m3 :is(.app,#m) button.g.on{background:var(--p2);color:var(--pt);border-color:transparent}
+      html.m3 :where(.app,#m) button.g{background:transparent;color:var(--a);border:1px solid var(--ol)}
+      html.m3 :where(.app,#m) button.g.on{background:var(--p2);color:var(--pt);border-color:transparent}
       html.m3 .cmd button.g{color:var(--opc);border-color:color-mix(in srgb,var(--opc) 40%,transparent)}
       html.m3 :is(.it,.tp,.dh,.mn) button.g,html.m3 .box .row button.g[data-a=close],html.m3 .cd .row .g:is([data-a=skip],[data-a=dels],[data-a=deld],[data-a=rmx],[data-a=dsim],[data-a=unskip],[data-a=reop]){border:0;background:transparent;color:var(--a);padding:0 12px}
-      html.m3 :is(.app,#m) button:hover{box-shadow:inset 0 0 0 99px color-mix(in srgb,currentColor 8%,transparent)}
-      html.m3 :is(.app,#m) button:active{border-radius:14px;transform:none;box-shadow:inset 0 0 0 99px color-mix(in srgb,currentColor 12%,transparent)}
-      html.m3 :is(.app,#m) button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-      html.m3 :is(.app,#m) button:disabled{opacity:.38;pointer-events:none}
+      html.m3 :where(.app,#m) button:hover{box-shadow:inset 0 0 0 99px color-mix(in srgb,currentColor 8%,transparent)}
+      html.m3 :where(.app,#m) button:active{border-radius:14px;transform:none;box-shadow:inset 0 0 0 99px color-mix(in srgb,currentColor 12%,transparent)}
+      html.m3 :where(.app,#m) button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+      html.m3 :where(.app,#m) button:disabled{opacity:.38;pointer-events:none}
       html.m3 button.sw{width:44px;height:44px;min-width:44px;padding:0;border:3px solid transparent;border-radius:50%}
       html.m3 button.sw.on{border-color:var(--t)}
       html.m3 .rp{position:absolute;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);animation:m3rp .55s var(--e) forwards;pointer-events:none}
@@ -3751,7 +3752,27 @@
       html.m3 .app nav button{min-height:54px;padding:8px 2px}
       html.m3 .app [data-g] button.g{padding:0 12px;min-height:40px}
       html.m3 .app :is(nav button,[data-g] button.g).on{background:transparent;color:var(--pt)!important}
+      html.m3 .row[data-g]{margin:12px 0 20px;background:var(--ch)!important}
+      html.m3 .pill{border-color:var(--l)}
+      html.m3 .ks{gap:8px}
+      html.m3 .ks>div{padding:10px 12px;min-width:0}
+      html.m3 .ks small{display:block;font-size:11px;line-height:1.25;margin-top:2px}
+      html.m3 :is(nav,[data-g]) .rp{display:none!important}
+      html.m3 .app :is(nav button,[data-g] button.g):focus:not(:focus-visible){outline:0}
+      html.m3 .app :is(nav button,[data-g] button.g){transition:color .2s}
       @media(min-width:820px){html.m3 .app nav button{height:40px;min-height:0;padding:0 20px}html.m3 #fab{bottom:24px}}
+      @keyframes nvlift{0%{translate:0 0;scale:1;filter:drop-shadow(0 0 0 rgba(0,0,0,0))}15%{translate:0 -3px;scale:1 1.1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.28))}40%{translate:0 -3px;scale:1 1.1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.28));animation-timing-function:cubic-bezier(.4,0,.2,1)}100%{translate:0 0;scale:1;filter:drop-shadow(0 0 0 rgba(0,0,0,0))}}
+      .row[data-g]{margin-bottom:20px}
+      #ph .pill b{font-weight:700;font-variant-numeric:tabular-nums}
+      html.m3 #ph .chips{gap:8px;margin-bottom:12px}
+      html.m3 #ph .pill{flex:1 1 240px;justify-content:flex-start;height:44px;padding:0 18px;gap:10px;border:0;border-radius:16px;background:var(--c);font-size:14px;font-weight:400;letter-spacing:.1px}
+      html.m3 #ph .pill .dot{width:12px;height:12px;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 0%,transparent),0 0 0 4px color-mix(in srgb,var(--t) 8%,transparent)}
+      nav{overflow:hidden!important}
+      @keyframes mnin{0%{opacity:0;transform:translateY(-4px) scale(.82)}60%{opacity:1;transform:translateY(2px) scale(1.03)}100%{transform:none}}
+      details.mn[open]>div{transform-origin:top right;animation:mnin .38s cubic-bezier(.25,1.08,.4,1)!important}
+      .mn summary{transition:transform .35s cubic-bezier(.25,1.08,.4,1)}
+      .mn summary:active{transform:translateY(-2px) scale(1.08)}
+      nav .nv.lf{animation:nvlift var(--d,.58s) cubic-bezier(.25,1.08,.4,1)!important}
     </style>
   </head>
   <body>
@@ -5011,7 +5032,7 @@ mb|Provas|Prova oficial: resolução e correção|8|1|0`;
           .filter((k) => S.subj[k].ex)
           .map((k) => {
             const d = Math.ceil((parse(S.subj[k].ex) - parse(today())) / 864e5);
-            return `<span class=pill><i class=dot style="background:${col(k)}"></i>${esc(sj(k))} · ${d >= 0 ? d + " dias para o exame" : "exame passou"}</span>`;
+            return `<span class=pill><i class=dot style="background:${col(k)}"></i>${esc(sj(k))} · ${d >= 0 ? `<b>${d}</b> dias para o exame` : "exame passou"}</span>`;
           })
           .join("");
       function weekCard() {
@@ -5460,8 +5481,7 @@ ${f.ex || f.end ? `<div class=tl><i class=tf style="width:${f.end ? pc(f.end) : 
       };
       const SYS = (
         c,
-      ) => `<h2>Sincronização (Google Apps Script)</h2><div class=cd><div class=m>${c.u ? "Ligado." : "Sem ligação."}</div><div class=row><button class=g data-a=sync>Sincronizar agora</button></div></div>
-<h2>Notificações (só neste dispositivo)</h2><div class=cd><label style="margin:0"><input type=checkbox data-c=nf ${nfc().on && window.Notification && Notification.permission == "granted" ? "checked" : ""} style="width:auto"> Lembrete diário e fim de fase</label><label>Hora do lembrete<input type=time value="${nfc().h || "18:00"}" data-c=nfh></label><div class=m>Funcionam com a app aberta ou em segundo plano. Push com a app fechada exige servidor.</div></div><h2>Aspeto</h2><div class=cd><label>Tema<select data-c=th>${OPT([["","Liquid Glass"],["m3","Material 3 Expressive"]],localStorage.th||"")}</select></label>${localStorage.th == "m3" ? `<label>Cor do tema<div class=row>${[["Violeta", 285], ["Azul", 255], ["Teal", 190], ["Verde", 145], ["Laranja", 55], ["Rosa", 350]].map(([n, h]) => `<button type=button class="sw${(localStorage.m3h || 285) == h ? " on" : ""}" data-a=m3h data-h=${h} title="${n}" style="background:oklch(62% .16 ${h})"></button>`).join("")}</div></label>` : ""}<label style="margin:0"><input type=checkbox data-c=dens ${localStorage.dens ? "checked" : ""} style="width:auto"> Modo compacto (só neste dispositivo)</label></div><h2>Dados</h2><div class=row><button class=g data-a=exp>Exportar JSON</button><label style="margin:0"><input type=file data-c=imp accept=.json style="display:none"><span class=m style="border:1px solid var(--l);padding:8px 12px;border-radius:10px;display:inline-block">Importar JSON</span></label><button class=g data-a=rst>Repor dados iniciais</button></div>`;
+      ) => `<h2>Notificações (só neste dispositivo)</h2><div class=cd><label style="margin:0"><input type=checkbox data-c=nf ${nfc().on && window.Notification && Notification.permission == "granted" ? "checked" : ""} style="width:auto"> Lembrete diário e fim de fase</label><label>Hora do lembrete<input type=time value="${nfc().h || "18:00"}" data-c=nfh></label><div class=m>Funcionam com a app aberta ou em segundo plano. Push com a app fechada exige servidor.</div></div><h2>Aspeto</h2><div class=cd><label>Tema<select data-c=th>${OPT([["lg","Liquid Glass"],["m3","Material 3 Expressive"]],th())}</select></label>${th() == "m3" ? `<label>Cor do tema<div class=row>${[["Violeta", 285], ["Azul", 255], ["Teal", 190], ["Verde", 145], ["Laranja", 55], ["Rosa", 350]].map(([n, h]) => `<button type=button class="sw${(localStorage.m3h || 285) == h ? " on" : ""}" data-a=m3h data-h=${h} title="${n}" style="background:oklch(62% .16 ${h})"></button>`).join("")}</div></label>` : ""}<label style="margin:0"><input type=checkbox data-c=dens ${localStorage.dens ? "checked" : ""} style="width:auto"> Modo compacto (só neste dispositivo)</label></div><h2>Dados</h2><div class=row><button class=g data-a=exp>Exportar JSON</button><label style="margin:0"><input type=file data-c=imp accept=.json style="display:none"><span class=m style="border:1px solid var(--l);padding:8px 12px;border-radius:10px;display:inline-block">Importar JSON</span></label><button class=g data-a=rst>Repor dados iniciais</button></div>`;
       const TABS = [
         ["hoje", "🏠", "Hoje"],
         ["semana", "📅", "Semana"],
@@ -5498,7 +5518,18 @@ ${f.ex || f.end ? `<div class=tl><i class=tf style="width:${f.end ? pc(f.end) : 
             height: L[3] + "px",
           });
           r.prepend(i);
-          const p = pg[r.dataset.g];
+          const p = pg[r.dataset.g],
+            dur = 420;
+          if (p && !rm && p.join() != L.join())
+            i.animate(
+              [
+                { translate: "0 0", scale: "1", filter: "drop-shadow(0 0 0 rgba(0,0,0,0))" },
+                { translate: "0 -3px", scale: "1 1.1", filter: "drop-shadow(0 6px 8px rgba(0,0,0,.28))", offset: 0.15 },
+                { translate: "0 -3px", scale: "1 1.1", filter: "drop-shadow(0 6px 8px rgba(0,0,0,.28))", offset: 0.4, easing: "cubic-bezier(.4,0,.2,1)" },
+                { translate: "0 0", scale: "1", filter: "drop-shadow(0 0 0 rgba(0,0,0,0))" },
+              ],
+              { duration: dur, easing: "cubic-bezier(0.25,1,0.4,1)" },
+            );
           if (p && !rm && p.join() != L.join())
             i.animate(
               [
@@ -5510,8 +5541,8 @@ ${f.ex || f.end ? `<div class=tl><i class=tf style="width:${f.end ? pc(f.end) : 
                 { transform: "none", width: L[2] + "px", height: L[3] + "px" },
               ],
               {
-                duration: 500,
-                easing: "cubic-bezier(0.25,1.08,0.4,1)",
+                duration: dur,
+                easing: "cubic-bezier(0.25,1,0.4,1)",
               },
             );
         });
@@ -5552,6 +5583,24 @@ ${f.ex || f.end ? `<div class=tl><i class=tf style="width:${f.end ? pc(f.end) : 
           i = $("#n .nv");
         if (!b || !i) return;
         i.style.cssText = `width:${b.offsetWidth}px;height:${b.offsetHeight}px;top:${b.offsetTop}px;transform:translateX(${b.offsetLeft}px)`;
+        const same = i.dataset.t === tab;
+        if (same) {
+          i.style.transition = "none";
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => (i.style.transition = "")),
+          );
+        } else if (i.dataset.t != null && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+          const dx = Math.abs(b.offsetLeft - (+i.dataset.x || 0)),
+            st = Math.max(1, Math.round(dx / (($("#n").offsetWidth || 1) / TABS.length))),
+            d = (0.42).toFixed(2);
+          i.style.setProperty("--d", d + "s");
+          i.style.transitionDuration = `${d}s,${d}s,.4s,.4s`;
+          i.classList.remove("lf");
+          void i.offsetWidth;
+          i.classList.add("lf");
+        }
+        i.dataset.t = tab;
+        i.dataset.x = b.offsetLeft;
         if (!i.classList.contains("rd"))
           requestAnimationFrame(() =>
             requestAnimationFrame(() => i.classList.add("rd")),
@@ -5588,6 +5637,7 @@ ${f.ex || f.end ? `<div class=tl><i class=tf style="width:${f.end ? pc(f.end) : 
       document.addEventListener("pointerdown", (e) => {
         if (!document.documentElement.classList.contains("m3")) return;
         const b = e.target.closest(".app button,#m button,#fab");
+        if (b && b.closest("nav,[data-g]")) return;
         if (!b || b.disabled) return;
         const r = b.getBoundingClientRect(), z = Math.max(r.width, r.height) * 2, i = document.createElement("i");
         i.className = "rp";
@@ -6177,9 +6227,9 @@ ${f.ex || f.end ? `<div class=tl><i class=tf style="width:${f.end ? pc(f.end) : 
       ]);
       const CH = {
         th: (e) => {
-          e.value ? (localStorage.th = e.value) : localStorage.removeItem("th");
-          document.documentElement.classList.toggle("m3", !!e.value);
-          if (e.value) m3gen();
+          localStorage.th = e.value;
+          document.documentElement.classList.toggle("m3", e.value == "m3");
+          if (e.value == "m3") m3gen();
           render();
           requestAnimationFrame(mvNv);
           return 1;
