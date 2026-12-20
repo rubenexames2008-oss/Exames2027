@@ -6366,7 +6366,7 @@ ${f.ex || f.end ? `<div class=tl><i class=tf style="width:${f.end ? pc(f.end) : 
         const m = $("#m"),
           draw = () => {
             m.hidden = false;
-            m.innerHTML = `<form class=box><h3>${reg ? "Criar conta" : "Iniciar sessão"}</h3>${F("Utilizador", "u", "", "required autocomplete=username autocapitalize=none")}<label>Palavra-passe<input name=p type=password required minlength=6 autocomplete=${reg ? "new-password" : "current-password"}></label>${reg ? `<label>Repetir palavra-passe<input name=p2 type=password required autocomplete=new-password></label>` : ""}<div class=row><button type=button class=g id=aw>${reg ? "Já tenho conta" : "Criar conta"}</button><button class=p>${reg ? "Criar" : "Entrar"}</button></div></form>`;
+            m.innerHTML = `<form class=box><h3>${reg ? "Criar conta" : "Iniciar sessão"}</h3>${F("Email", "u", "", "type=email required autocomplete=email autocapitalize=none")}<label>Palavra-passe<input name=p type=password required minlength=6 autocomplete=${reg ? "new-password" : "current-password"}></label>${reg ? `<label>Repetir palavra-passe<input name=p2 type=password required autocomplete=new-password></label>` : ""}<div class=row><button type=button class=g id=aw>${reg ? "Já tenho conta" : "Criar conta"}</button><button class=p>${reg ? "Criar" : "Entrar"}</button></div></form>`;
             const f = m.firstElementChild;
             $("#aw").onclick = () => {
               reg = !reg;
