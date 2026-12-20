@@ -4378,7 +4378,7 @@ mb|Provas|Prova oficial: resolução e correção|8|1|0`;
             (a, r) => a + (r.s == s ? r.n : r.s == "alt" ? r.n / 2 : 0),
             0,
           ),
-          ur = dias >= 14 && real >= 0.5,
+          ur = false,
           rate = (ur ? real : plan) + x;
         const wk = rate > 0 ? rem / rate : Infinity,
           end = isFinite(wk) ? add(today(), Math.ceil(wk * 7)) : null,
