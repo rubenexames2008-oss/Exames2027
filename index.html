@@ -4051,17 +4051,12 @@ mb|Provas|Prova oficial: resolução e correção|8|1|0`;
         AC,
         WL = null;
       const CX_U =
-          "https://script.google.com/macros/s/AKfycbzrqYBr9I0XhXki1f2YwwXYUeSLr29atMwP9NIcMDP9DQlGRiwehROWsYt7KuaPyfJ0qw/exec",
-        CX_K = "defc83ad9f584967b362eb643f744dfe";
-      const cx = () => {
-          if (CX_U && CX_K) return { u: CX_U, k: CX_K };
-          try {
-            return JSON.parse(localStorage.cx || "{}");
-          } catch (e) {
-            return {};
-          }
-        },
-        tp = (id) => S.topics.find((t) => t.id == id),
+          "https://script.google.com/macros/s/AKfycbzrqYBr9I0XhXki1f2YwwXYUeSLr29atMwP9NIcMDP9DQlGRiwehROWsYt7KuaPyfJ0qw/exec";
+      const au = () => {
+ try { return JSON.parse(localStorage.au || "{}"); } catch (e) { return {}; }
+ },
+ cx = () => ({ u: CX_U, k: au().t }),
+ tp = (id) => S.topics.find((t) => t.id == id),
         sj = (s) => S.subj[s]?.n || s,
         keys = () => Object.keys(S.subj);
       const col = (s) =>
@@ -4205,6 +4200,7 @@ mb|Provas|Prova oficial: resolução e correção|8|1|0`;
       async function api(body) {
         const { u, k } = cx();
         if (!u) throw "Sem ligação configurada (Config)";
+        if (!k) throw "sessão inválida";
         const r = await (
           await fetch(u, {
             method: "POST",
@@ -4215,7 +4211,7 @@ mb|Provas|Prova oficial: resolução e correção|8|1|0`;
         return r;
       }
       async function push() {
-        if (!cx().u) return setSt("Só local");
+        if (!cx().u || !cx().k) return setSt("Só local");
         const sent = S.rev;
         try {
           setSt("A sincronizar…");
@@ -4231,6 +4227,7 @@ mb|Provas|Prova oficial: resolução e correção|8|1|0`;
           setSt("Sincronizado ✓");
           if (ch) setTimeout(push, 300);
         } catch (e) {
+          if (e === "sessão inválida") { localStorage.removeItem("au"); return location.reload(); }
           setSt("Por sincronizar");
           dirty = 1;
         }
@@ -4378,7 +4375,7 @@ mb|Provas|Prova oficial: resolução e correção|8|1|0`;
             (a, r) => a + (r.s == s ? r.n : r.s == "alt" ? r.n / 2 : 0),
             0,
           ),
-          ur = false,
+          ur = dias >= 14 && real >= 0.5,
           rate = (ur ? real : plan) + x;
         const wk = rate > 0 ? rem / rate : Infinity,
           end = isFinite(wk) ? add(today(), Math.ceil(wk * 7)) : null,
@@ -5481,7 +5478,7 @@ ${f.ex || f.end ? `<div class=tl><i class=tf style="width:${f.end ? pc(f.end) : 
       };
       const SYS = (
         c,
-      ) => `<h2>Notificações (só neste dispositivo)</h2><div class=cd><label style="margin:0"><input type=checkbox data-c=nf ${nfc().on && window.Notification && Notification.permission == "granted" ? "checked" : ""} style="width:auto"> Lembrete diário e fim de fase</label><label>Hora do lembrete<input type=time value="${nfc().h || "18:00"}" data-c=nfh></label><div class=m>Funcionam com a app aberta ou em segundo plano. Push com a app fechada exige servidor.</div></div><h2>Aspeto</h2><div class=cd><label>Tema<select data-c=th>${OPT([["lg","Liquid Glass"],["m3","Material 3 Expressive"]],th())}</select></label>${th() == "m3" ? `<label>Cor do tema<div class=row>${[["Violeta", 285], ["Azul", 255], ["Teal", 190], ["Verde", 145], ["Laranja", 55], ["Rosa", 350]].map(([n, h]) => `<button type=button class="sw${(localStorage.m3h || 285) == h ? " on" : ""}" data-a=m3h data-h=${h} title="${n}" style="background:oklch(62% .16 ${h})"></button>`).join("")}</div></label>` : ""}<label style="margin:0"><input type=checkbox data-c=dens ${localStorage.dens ? "checked" : ""} style="width:auto"> Modo compacto (só neste dispositivo)</label></div><h2>Dados</h2><div class=row><button class=g data-a=exp>Exportar JSON</button><label style="margin:0"><input type=file data-c=imp accept=.json style="display:none"><span class=m style="border:1px solid var(--l);padding:8px 12px;border-radius:10px;display:inline-block">Importar JSON</span></label><button class=g data-a=rst>Repor dados iniciais</button></div>`;
+      ) => `<h2>Conta</h2><div class=cd><div>Sessão: <b>${esc(au().u)}</b></div><div class=row><button class=g data-a=out>Terminar sessão</button></div></div><h2>Notificações (só neste dispositivo)</h2><div class=cd><label style="margin:0"><input type=checkbox data-c=nf ${nfc().on && window.Notification && Notification.permission == "granted" ? "checked" : ""} style="width:auto"> Lembrete diário e fim de fase</label><label>Hora do lembrete<input type=time value="${nfc().h || "18:00"}" data-c=nfh></label><div class=m>Funcionam com a app aberta ou em segundo plano. Push com a app fechada exige servidor.</div></div><h2>Aspeto</h2><div class=cd><label>Tema<select data-c=th>${OPT([["lg","Liquid Glass"],["m3","Material 3 Expressive"]],th())}</select></label>${th() == "m3" ? `<label>Cor do tema<div class=row>${[["Violeta", 285], ["Azul", 255], ["Teal", 190], ["Verde", 145], ["Laranja", 55], ["Rosa", 350]].map(([n, h]) => `<button type=button class="sw${(localStorage.m3h || 285) == h ? " on" : ""}" data-a=m3h data-h=${h} title="${n}" style="background:oklch(62% .16 ${h})"></button>`).join("")}</div></label>` : ""}<label style="margin:0"><input type=checkbox data-c=dens ${localStorage.dens ? "checked" : ""} style="width:auto"> Modo compacto (só neste dispositivo)</label></div><h2>Dados</h2><div class=row><button class=g data-a=exp>Exportar JSON</button><label style="margin:0"><input type=file data-c=imp accept=.json style="display:none"><span class=m style="border:1px solid var(--l);padding:8px 12px;border-radius:10px;display:inline-block">Importar JSON</span></label><button class=g data-a=rst>Repor dados iniciais</button></div>`;
       const TABS = [
         ["hoje", "🏠", "Hoje"],
         ["semana", "📅", "Semana"],
@@ -6197,6 +6194,11 @@ ${f.ex || f.end ? `<div class=tl><i class=tf style="width:${f.end ? pc(f.end) : 
           render();
         },
         sync: () => pull(),
+        out: () => {
+          if (dirty && !confirm("Há dados por sincronizar. Sair mesmo assim?")) return;
+          ["au", "st", "tm", "sim"].forEach((k) => localStorage.removeItem(k));
+          location.reload();
+        },
         exp: () => {
           const a = document.createElement("a");
           a.href = URL.createObjectURL(
@@ -6359,13 +6361,50 @@ ${f.ex || f.end ? `<div class=tl><i class=tf style="width:${f.end ? pc(f.end) : 
           navigator.serviceWorker.register("sw.js").catch(() => {}),
         );
       $(".lgi").innerHTML = ico("🍅");
-      norm();
-      initSnap();
-      FX = 1;
-      render();
-      pull();
-      setTimeout(remind, 3000);
-      setInterval(remind, 3e4);
+      function authUI() {
+        let reg = 0;
+        const m = $("#m"),
+          draw = () => {
+            m.hidden = false;
+            m.innerHTML = `<form class=box><h3>${reg ? "Criar conta" : "Iniciar sessão"}</h3>${F("Utilizador", "u", "", "required autocomplete=username autocapitalize=none")}<label>Palavra-passe<input name=p type=password required minlength=6 autocomplete=${reg ? "new-password" : "current-password"}></label>${reg ? `<label>Repetir palavra-passe<input name=p2 type=password required autocomplete=new-password></label>` : ""}<div class=row><button type=button class=g id=aw>${reg ? "Já tenho conta" : "Criar conta"}</button><button class=p>${reg ? "Criar" : "Entrar"}</button></div></form>`;
+            const f = m.firstElementChild;
+            $("#aw").onclick = () => {
+              reg = !reg;
+              draw();
+            };
+            f.onsubmit = async (e) => {
+              e.preventDefault();
+              const fd = new FormData(f);
+              if (reg && fd.get("p") != fd.get("p2"))
+                return toast("As palavras-passe não coincidem");
+              try {
+                const r = await (
+                  await fetch(CX_U, {
+                    method: "POST",
+                    body: JSON.stringify({ act: reg ? "reg" : "login", u: fd.get("u"), p: fd.get("p") }),
+                  })
+                ).json();
+                if (!r.ok) throw r.err;
+                ["st", "tm", "sim"].forEach((k) => localStorage.removeItem(k));
+                localStorage.au = JSON.stringify({ t: r.t, u: r.u });
+                location.reload();
+              } catch (x) {
+                toast(x.message || x);
+              }
+            };
+          };
+        draw();
+      }
+      if (!au().t) authUI();
+      else {
+        norm();
+        initSnap();
+        FX = 1;
+        render();
+        pull();
+        setTimeout(remind, 3000);
+        setInterval(remind, 3e4);
+      }
     </script>
   </body>
 </html>
