@@ -3773,6 +3773,7 @@
       .mn summary{transition:transform .35s cubic-bezier(.25,1.08,.4,1)}
       .mn summary:active{transform:translateY(-2px) scale(1.08)}
       nav .nv.lf{animation:nvlift var(--d,.58s) cubic-bezier(.25,1.08,.4,1)!important}
+          .ks small{white-space:nowrap}
     </style>
   </head>
   <body>
@@ -4358,7 +4359,7 @@ mb|Provas|Prova oficial: resolução e correção|8|1|0`;
             (a, r) => a + (r.s == s ? r.n : r.s == "alt" ? r.n / 2 : 0),
             0,
           ),
-          ur = dias >= 14 && real >= 0.5,
+          ur = false,
           rate = (ur ? real : plan) + x;
         const wk = rate > 0 ? rem / rate : Infinity,
           end = isFinite(wk) ? add(today(), Math.ceil(wk * 7)) : null,
@@ -5366,7 +5367,7 @@ mb|Provas|Prova oficial: resolução e correção|8|1|0`;
             if (f.ex) mk.push([f.ex, "Exame"]);
             mk.sort((a, b) => (a[0] < b[0] ? -1 : 1));
             h += `<div class=cd><div class=sp><h3>${esc(sj(s))}</h3>${f.margin != null ? `<span class="pill ${mc}">${f.margin >= 0 ? "▲ " + f.margin + " d" : "▼ " + -f.margin + " d"}</span>` : ""}</div>
-<div class=pr><div class=pg style="--p:${f.pct};--bc:${col(s)}"><b>${f.pct}%</b></div><div class=ks><div><span>${f.rem}</span><small>🍅 em falta</small></div><div><span>${f.rate.toFixed(1)}</span><small>🍅/sem ${f.ur ? "real" : "plano"}</small></div><div><span>${dl != null ? Math.max(0, dl) : "—"}</span><small>dias p/ exame</small></div><div><span>${f.need != null && f.ex >= today() ? f.need.toFixed(1) : "—"}</span><small>🍅/sem precisas</small></div></div></div>
+<div class=pr><div class=pg style="--p:${f.pct};--bc:${col(s)}"><b>${f.pct}%</b></div><div class=ks><div><span>${f.rem}</span><small>🍅 em falta</small></div><div><span>${f.rate.toFixed(1)}</span><small>🍅/sem ${f.ur ? "real" : "plano"}</small></div><div><span>${dl != null ? Math.max(0, dl) : "—"}</span><small>dias p/ exame</small></div><div><span>${f.need != null && f.ex >= today() ? f.need.toFixed(1) : "—"}</span><small>🍅/sem alvo</small></div></div></div>
 ${f.ex || f.end ? `<div class=tl><i class=tf style="width:${f.end ? pc(f.end) : 0}%;background:${col(s)}"></i>${f.ex ? `<i class=te style="left:${pc(f.ex)}%"></i>` : ""}</div><div class="sp m">${mk.map(([d, l]) => `<span>${l} ${fmt(d)} ${parse(d).getFullYear()}</span>`).join("")}</div>` : ""}</div>`;
           });
         h += volCard() + weekCard() + dotsCard() + "</div>";
