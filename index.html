@@ -5454,7 +5454,7 @@ ${f.ex || f.end ? `<div class=tl><i class=tf style="width:${f.end ? pc(f.end) : 
       };
       const SYS = (
         c,
-      ) => `<h2>Conta</h2><div class=cd><div>Sessão: <b>${esc(au().u)}</b></div><div class=row><button class=g data-a=out>Terminar sessão</button></div></div><h2>Notificações (só neste dispositivo)</h2><div class=cd><label style="margin:0"><input type=checkbox data-c=nf ${nfc().on && window.Notification && Notification.permission == "granted" ? "checked" : ""} style="width:auto"> Lembrete diário e fim de fase</label><label>Hora do lembrete<input type=time value="${nfc().h || "18:00"}" data-c=nfh></label><div class=m>Funcionam com a app aberta ou em segundo plano. Push com a app fechada exige servidor.</div></div><h2>Aspeto</h2><div class=cd><label>Tema<select data-c=th>${OPT([["lg","Liquid Glass"],["m3","Material 3 Expressive"]],th())}</select></label>${th() == "m3" ? `<label>Cor do tema<div class=row>${[["Violeta", 285], ["Azul", 255], ["Teal", 190], ["Verde", 145], ["Laranja", 55], ["Rosa", 350]].map(([n, h]) => `<button type=button class="sw${(localStorage.m3h || 285) == h ? " on" : ""}" data-a=m3h data-h=${h} title="${n}" style="background:oklch(62% .16 ${h})"></button>`).join("")}</div></label>` : ""}<label style="margin:0"><input type=checkbox data-c=dens ${localStorage.dens ? "checked" : ""} style="width:auto"> Modo compacto (só neste dispositivo)</label></div><h2>Dados</h2><div class=row><button class=g data-a=exp>Exportar JSON</button><label style="margin:0"><input type=file data-c=imp accept=.json style="display:none"><span class=m style="border:1px solid var(--l);padding:8px 12px;border-radius:10px;display:inline-block">Importar JSON</span></label><button class=g data-a=rst>Repor dados iniciais</button></div>`;
+      ) => `<h2>Conta</h2><div class=cd><div>Sessão: <b>${esc(au().u)}</b></div><div class=row><button class=g data-a=out>Terminar sessão</button><button class=g data-a=del>Apagar conta</button></div><div class=m style="margin-top:10px"><a href=termos.html target=_blank>Termos de Utilização</a> · <a href=privacidade.html target=_blank>Política de Privacidade</a></div></div><h2>Notificações (só neste dispositivo)</h2><div class=cd><label style="margin:0"><input type=checkbox data-c=nf ${nfc().on && window.Notification && Notification.permission == "granted" ? "checked" : ""} style="width:auto"> Lembrete diário e fim de fase</label><label>Hora do lembrete<input type=time value="${nfc().h || "18:00"}" data-c=nfh></label><div class=m>Funcionam com a app aberta ou em segundo plano. Push com a app fechada exige servidor.</div></div><h2>Aspeto</h2><div class=cd><label>Tema<select data-c=th>${OPT([["lg","Liquid Glass"],["m3","Material 3 Expressive"]],th())}</select></label>${th() == "m3" ? `<label>Cor do tema<div class=row>${[["Violeta", 285], ["Azul", 255], ["Teal", 190], ["Verde", 145], ["Laranja", 55], ["Rosa", 350]].map(([n, h]) => `<button type=button class="sw${(localStorage.m3h || 285) == h ? " on" : ""}" data-a=m3h data-h=${h} title="${n}" style="background:oklch(62% .16 ${h})"></button>`).join("")}</div></label>` : ""}<label style="margin:0"><input type=checkbox data-c=dens ${localStorage.dens ? "checked" : ""} style="width:auto"> Modo compacto (só neste dispositivo)</label></div><h2>Dados</h2><div class=row><button class=g data-a=exp>Exportar JSON</button><label style="margin:0"><input type=file data-c=imp accept=.json style="display:none"><span class=m style="border:1px solid var(--l);padding:8px 12px;border-radius:10px;display:inline-block">Importar JSON</span></label><button class=g data-a=rst>Repor dados iniciais</button></div>`;
       const TABS = [
         ["hoje", "🏠", "Hoje"],
         ["semana", "📅", "Semana"],
@@ -6170,6 +6170,22 @@ ${f.ex || f.end ? `<div class=tl><i class=tf style="width:${f.end ? pc(f.end) : 
           render();
         },
         sync: () => pull(),
+        del: () =>
+          modal(
+            "Apagar conta",
+            `<p>Apaga a conta e todos os dados no servidor. Não dá para desfazer. Exporta antes uma cópia, se quiseres.</p><label>Palavra-passe<input name=p type=password required autocomplete=current-password></label>`,
+            async (fd) => {
+              try {
+                await api({ act: "del", p: fd.get("p") });
+              } catch (x) {
+                toast(x.message || x);
+                return false;
+              }
+              ["au", "st", "tm", "sim"].forEach((k) => localStorage.removeItem(k));
+              location.reload();
+            },
+            "Apagar",
+          ),
         out: () => {
           if (dirty && !confirm("Há dados por sincronizar. Sair mesmo assim?")) return;
           ["au", "st", "tm", "sim"].forEach((k) => localStorage.removeItem(k));
@@ -6342,7 +6358,7 @@ ${f.ex || f.end ? `<div class=tl><i class=tf style="width:${f.end ? pc(f.end) : 
         const m = $("#m"),
           draw = () => {
             m.hidden = false;
-            m.innerHTML = `<form class=box><h3>${reg ? "Criar conta" : "Iniciar sessão"}</h3>${F("Email", "u", "", "type=email required autocomplete=email autocapitalize=none")}<label>Palavra-passe<input name=p type=password required minlength=6 autocomplete=${reg ? "new-password" : "current-password"}></label>${reg ? `<label>Repetir palavra-passe<input name=p2 type=password required autocomplete=new-password></label>` : ""}<div class=row><button type=button class=g id=aw>${reg ? "Já tenho conta" : "Criar conta"}</button><button class=p>${reg ? "Criar" : "Entrar"}</button></div></form>`;
+            m.innerHTML = `<form class=box><h3>${reg ? "Criar conta" : "Iniciar sessão"}</h3>${F("Email", "u", "", "type=email required autocomplete=email autocapitalize=none")}<label>Palavra-passe<input name=p type=password required minlength=6 autocomplete=${reg ? "new-password" : "current-password"}></label>${reg ? `<label>Repetir palavra-passe<input name=p2 type=password required autocomplete=new-password></label><label style="display:flex;gap:8px;align-items:flex-start"><input type=checkbox name=ok required style="width:auto"><span>Li e aceito os <a href=termos.html target=_blank>Termos</a> e a <a href=privacidade.html target=_blank>Política de Privacidade</a></span></label>` : ""}<div class=row><button type=button class=g id=aw>${reg ? "Já tenho conta" : "Criar conta"}</button><button class=p>${reg ? "Criar" : "Entrar"}</button></div></form>`;
             const f = m.firstElementChild;
             $("#aw").onclick = () => {
               reg = !reg;
