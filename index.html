@@ -4233,23 +4233,6 @@ mb|Provas|Prova oficial: resolução e correção|8|1|0`;
         }
       }
       const pull = () => push();
-      async function upload(f) {
-        if (f.size > 8e6) throw "ficheiro >8 MB";
-        const b = await new Promise((ok, no) => {
-          const r = new FileReader();
-          r.onload = () => ok(r.result.split(",")[1]);
-          r.onerror = no;
-          r.readAsDataURL(f);
-        });
-        const r = await api({
-          up: {
-            name: f.name,
-            mime: f.type || "application/octet-stream",
-            b64: b,
-          },
-        });
-        return { n: f.name, u: r.url };
-      }
       // ---- planeamento ----
       function altSubj(d) {
         const w = Math.floor(
@@ -4434,7 +4417,7 @@ mb|Provas|Prova oficial: resolução e correção|8|1|0`;
             (x
               ? ""
               : `<label>Dificuldades (uma por linha)<textarea name=diffs></textarea></label>`) +
-            `<label>Links (um por linha; opcional: nome | url)<textarea name=links>${esc((x?.links || []).map((l) => l.n + " | " + l.u).join("\n"))}</textarea></label><label>Anexar ficheiros<input type=file name=fl multiple></label>` +
+            `<label>Links (um por linha; opcional: nome | url)<textarea name=links>${esc((x?.links || []).map((l) => l.n + " | " + l.u).join("\n"))}</textarea></label>` +
             `<label><input type=checkbox name=fin style="width:auto"> Marcar tópico como concluído</label>`,
           async (fd, f) => {
             const g0 = pomosIn(today(), today()) < S.goal.d,
@@ -4458,14 +4441,6 @@ mb|Provas|Prova oficial: resolução e correção|8|1|0`;
                   u,
                 };
               });
-            for (const fl of f.fl.files) {
-              try {
-                links.push(await upload(fl));
-              } catch (e) {
-                toast("Upload falhou: " + e);
-                return false;
-              }
-            }
             Object.assign(ex, {
               date: fd.get("date"),
               s: fd.get("s"),
